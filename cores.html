@@ -434,6 +434,67 @@
     .service-row .t2 { font-size: 14px; }
     .service-num { font-family: var(--t2-font); font-size: 12px; color: var(--c-muted); }
 
+    /* 5. Cartão / Print Preview */
+    .print-stage {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+      align-items: start;
+    }
+
+    .biz-card {
+      aspect-ratio: 85 / 55;
+      padding: 28px 32px;
+      border: 1px solid var(--c-line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.16);
+    }
+
+    .biz-card.front {
+      background: var(--c-surface);
+      color: var(--c-text);
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .biz-card.back {
+      background: var(--c-text);
+      color: var(--c-bg);
+    }
+
+    .biz-card.back .t2 {
+      color: var(--c-bg);
+      opacity: 0.72;
+    }
+
+    .print-specs {
+      grid-column: 1 / -1;
+      border: 1px solid var(--c-line);
+      background: var(--c-surface);
+      padding: 20px 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 16px;
+      font-family: 'Public Sans', sans-serif;
+      font-size: 11px;
+    }
+
+    .print-spec-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .print-spec-label {
+      color: var(--c-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 10px;
+    }
+
     /* 5. Comparar Paletes */
     .compare-palettes {
       display: none;
@@ -508,6 +569,7 @@
       <button data-layout="hero">Website Hero</button>
       <button data-layout="editorial">Editorial</button>
       <button data-layout="services">Serviços</button>
+      <button data-layout="print">Cartão / Print</button>
       <button id="cmpBtn">Comparar Paletes</button>
     </div>
 
@@ -558,6 +620,22 @@
         <div class="contrast-row">
           <span>Texto 2º vs Superfície</span>
           <span id="cRatio2" class="badge ok">6.1:1 AA</span>
+        </div>
+      </div>
+
+      <div class="contrast-box">
+        <div class="sec-title" style="margin:0;">Impressão (CMYK / Gráfica)</div>
+        <div class="contrast-row">
+          <span>Fundo CMYK</span>
+          <span id="cmykBg" style="color:#ccc;">0·0·0·92</span>
+        </div>
+        <div class="contrast-row">
+          <span>Texto CMYK</span>
+          <span id="cmykText" style="color:#ccc;">0·3·8·7</span>
+        </div>
+        <div class="contrast-row">
+          <span>Cobertura Tinta (TAC)</span>
+          <span id="tacBadge" class="badge ok">92% OK</span>
         </div>
       </div>
 
@@ -659,7 +737,28 @@
         </div>
       </div>
 
-      <!-- 5. Comparar Todas as Paletes -->
+      <!-- 5. Cartão / Print Preview -->
+      <div class="stage" id="stage-print">
+        <div class="print-stage">
+          <div class="biz-card front">
+            <div class="logo-mark" style="font-size:22px; letter-spacing:0.28em;" contenteditable="true">MONRION</div>
+            <div class="handle-mark" style="margin-top:10px;" contenteditable="true">DIGITAL STUDIO</div>
+          </div>
+          <div class="biz-card back">
+            <div>
+              <div class="t1" style="font-size:20px; color:inherit;" contenteditable="true">Guilherme Marques</div>
+              <div class="t2" style="font-size:11px; letter-spacing:0.14em; text-transform:uppercase; margin-top:4px;" contenteditable="true">Direção Criativa</div>
+            </div>
+            <div class="t2" style="font-size:11px; line-height:1.7;" contenteditable="true">
+              studio@monrion.com<br>
+              monrion.com · Lisboa
+            </div>
+          </div>
+          <div class="print-specs" id="printSpecs"></div>
+        </div>
+      </div>
+
+      <!-- 6. Comparar Todas as Paletes -->
       <div class="compare-palettes" id="comparePalettes"></div>
     </main>
   </div>
@@ -769,6 +868,21 @@
 
     const colorState = { ...palettesV1[0] };
 
+    function hexToCmyk(hex) {
+      const m = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+      if (!m) return { c: 0, m: 0, y: 0, k: 0, tac: 0 };
+      const r = parseInt(m[1], 16) / 255;
+      const g = parseInt(m[2], 16) / 255;
+      const b = parseInt(m[3], 16) / 255;
+      const k = 1 - Math.max(r, g, b);
+      if (k === 1) return { c: 0, m: 0, y: 0, k: 100, tac: 100 };
+      const c = Math.round(((1 - r - k) / (1 - k)) * 100);
+      const mg = Math.round(((1 - g - k) / (1 - k)) * 100);
+      const y = Math.round(((1 - b - k) / (1 - k)) * 100);
+      const kp = Math.round(k * 100);
+      return { c, m: mg, y, k: kp, tac: c + mg + y + kp };
+    }
+
     function applyColors() {
       const r = document.documentElement.style;
       r.setProperty('--c-bg', colorState.bg);
@@ -793,6 +907,34 @@
 
       updateBadge(document.getElementById('cRatio1'), contrastRatio(colorState.text, colorState.surface));
       updateBadge(document.getElementById('cRatio2'), contrastRatio(colorState.muted, colorState.surface));
+
+      // Impressão CMYK + TAC
+      const bgCmyk = hexToCmyk(colorState.bg);
+      const txtCmyk = hexToCmyk(colorState.text);
+      document.getElementById('cmykBg').textContent = `${bgCmyk.c}·${bgCmyk.m}·${bgCmyk.y}·${bgCmyk.k}`;
+      document.getElementById('cmykText').textContent = `${txtCmyk.c}·${txtCmyk.m}·${txtCmyk.y}·${txtCmyk.k}`;
+      const maxTac = Math.max(bgCmyk.tac, txtCmyk.tac);
+      const tacEl = document.getElementById('tacBadge');
+      tacEl.textContent = maxTac > 300 ? `${maxTac}% Alto` : `${maxTac}% OK`;
+      tacEl.className = maxTac > 300 ? 'badge warn' : 'badge ok';
+
+      const specs = document.getElementById('printSpecs');
+      if (specs) {
+        const items = [
+          ['Fundo', colorState.bg, bgCmyk],
+          ['Superfície', colorState.surface, hexToCmyk(colorState.surface)],
+          ['Texto 1º', colorState.text, txtCmyk],
+          ['Texto 2º', colorState.muted, hexToCmyk(colorState.muted)],
+          ['Acento', colorState.accent, hexToCmyk(colorState.accent)]
+        ];
+        specs.innerHTML = items.map(([lbl, hx, cm]) => `
+          <div class="print-spec-item">
+            <span class="print-spec-label">${lbl}</span>
+            <strong>${hx.toUpperCase()}</strong>
+            <span style="color:var(--c-muted);">CMYK ${cm.c} / ${cm.m} / ${cm.y} / ${cm.k} (${cm.tac}%)</span>
+          </div>
+        `).join('');
+      }
     }
 
     function bindColor(key, pickId, hexId) {

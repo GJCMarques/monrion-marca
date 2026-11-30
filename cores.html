@@ -667,7 +667,11 @@
       <div class="divider"></div>
 
       <div>
-        <div class="sec-title">Paletes V1 — Preto, Branco &amp; Cinza</div>
+        <div class="sec-title">Templates de Paletes</div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:8px;">
+          <button id="v1Btn" class="active">V1 · P&amp;B</button>
+          <button id="v2Btn">V2 · Pistacho &amp; Terra</button>
+        </div>
         <div class="palette-list" id="paletteList"></div>
       </div>
     </aside>
@@ -783,6 +787,19 @@
       { name: 'Newsprint & Ink (Light)', bg: '#F2EFE9', surface: '#F8F6F2', text: '#18181A', muted: '#6D6C68', accent: '#A8A6A0' },
       { name: 'Chalk & Graphite (Light)', bg: '#EFEFEF', surface: '#F7F7F7', text: '#1E1F22', muted: '#6C6E75', accent: '#A8AAB0' },
       { name: 'Fog & Basalt (Light)', bg: '#E4E6E8', surface: '#EEF0F2', text: '#202224', muted: '#64686C', accent: '#9EA3A8' }
+    ];
+
+    const palettesV2 = [
+      { name: 'Pistachio & Espresso Wood', bg: '#2A1D15', surface: '#36251B', text: '#EDE4D3', muted: '#B8A68E', accent: '#8E9E47' },
+      { name: 'Olive Leather & Oxblood', bg: '#2D2F20', surface: '#3A3C2A', text: '#EFECE3', muted: '#B5B09E', accent: '#6B2F32' },
+      { name: 'Moss Velvet & Sand (Light)', bg: '#E8DFD0', surface: '#F2ECE1', text: '#272B19', muted: '#665E52', accent: '#7A8B3C' },
+      { name: 'Pistachio Cream & Bark (Light)', bg: '#EDE6D8', surface: '#F6F1E7', text: '#2C2018', muted: '#6E5D4F', accent: '#829440' },
+      { name: 'Sicilian Pistachio (Light)', bg: '#DCE2C8', surface: '#E7ECD7', text: '#212618', muted: '#586148', accent: '#4E3227' },
+      { name: 'Deep Forest & Ivory', bg: '#182119', surface: '#212D22', text: '#F2EDE2', muted: '#9FA899', accent: '#8D9F4D' },
+      { name: 'Dark Roast & Oat', bg: '#241914', surface: '#30221B', text: '#EFE9DE', muted: '#B2A394', accent: '#7E8E46' },
+      { name: 'Oxblood & Travertine', bg: '#361C1E', surface: '#442426', text: '#F2ECE1', muted: '#BEA99B', accent: '#8D9B52' },
+      { name: 'Travertine & Umber (Light)', bg: '#DFD5C5', surface: '#EBE3D5', text: '#241C16', muted: '#695B4E', accent: '#4A542C' },
+      { name: 'Sage Olive & Noir', bg: '#151712', surface: '#1F221A', text: '#EAE6DC', muted: '#989A8B', accent: '#889948' }
     ];
 
     const baseGroups = [
@@ -964,49 +981,78 @@
       applyColors();
     });
 
-    // Lista de Paletes V1 e Comparador
+    // Lista de Paletes (V1 / V2) e Comparador
     const paletteList = document.getElementById('paletteList');
     const comparePalettes = document.getElementById('comparePalettes');
+    const v1Btn = document.getElementById('v1Btn');
+    const v2Btn = document.getElementById('v2Btn');
 
-    palettesV1.forEach((p, idx) => {
-      const item = document.createElement('div');
-      item.className = 'pal-item' + (idx === 0 ? ' active' : '');
-      item.innerHTML = `
-        <span class="pal-name">${p.name}</span>
-        <div class="pal-dots">
-          <span class="pal-dot" style="background:${p.bg}"></span>
-          <span class="pal-dot" style="background:${p.text}"></span>
-          <span class="pal-dot" style="background:${p.muted}"></span>
-        </div>
-      `;
-      item.addEventListener('click', () => {
-        document.querySelectorAll('.pal-item').forEach(el => el.classList.remove('active'));
-        item.classList.add('active');
-        Object.assign(colorState, p);
-        applyColors();
-      });
-      paletteList.appendChild(item);
+    function renderPalettes(list) {
+      paletteList.innerHTML = '';
+      comparePalettes.innerHTML = '';
 
-      const card = document.createElement('div');
-      card.className = 'pal-card';
-      card.style.background = p.surface;
-      card.style.color = p.text;
-      const ratio = contrastRatio(p.text, p.surface).toFixed(1);
-      card.innerHTML = `
-        <div class="pal-card-title">MONRION</div>
-        <div class="pal-card-sub" style="color:${p.muted}">Direção criativa e arquitetura digital com elegância silenciosa.</div>
-        <div class="pal-card-meta" style="color:${p.muted}">
-          <span>${p.name}</span>
-          <span>${p.bg} / ${p.text} · ${ratio}:1</span>
-        </div>
-      `;
-      card.addEventListener('click', () => {
-        Object.assign(colorState, p);
-        applyColors();
-        showLayout(currentLayout);
+      list.forEach((p, idx) => {
+        const item = document.createElement('div');
+        item.className = 'pal-item' + (idx === 0 ? ' active' : '');
+        item.innerHTML = `
+          <span class="pal-name">${p.name}</span>
+          <div class="pal-dots">
+            <span class="pal-dot" style="background:${p.bg}"></span>
+            <span class="pal-dot" style="background:${p.text}"></span>
+            <span class="pal-dot" style="background:${p.accent}"></span>
+          </div>
+        `;
+        item.addEventListener('click', () => {
+          document.querySelectorAll('.pal-item').forEach(el => el.classList.remove('active'));
+          item.classList.add('active');
+          Object.assign(colorState, p);
+          applyColors();
+        });
+        paletteList.appendChild(item);
+
+        const card = document.createElement('div');
+        card.className = 'pal-card';
+        card.style.background = p.surface;
+        card.style.color = p.text;
+        card.style.borderColor = p.accent;
+        const ratio = contrastRatio(p.text, p.surface).toFixed(1);
+        card.innerHTML = `
+          <div class="pal-card-title">MONRION</div>
+          <div class="pal-card-sub" style="color:${p.muted}">Direção criativa e arquitetura digital com elegância silenciosa.</div>
+          <div class="pal-card-meta" style="color:${p.muted}; border-top-color:${p.accent}40;">
+            <span>${p.name}</span>
+            <span>${p.bg} · ${ratio}:1</span>
+          </div>
+        `;
+        card.addEventListener('click', () => {
+          Object.assign(colorState, p);
+          applyColors();
+          showLayout(currentLayout);
+        });
+        comparePalettes.appendChild(card);
       });
-      comparePalettes.appendChild(card);
+    }
+
+    v1Btn.addEventListener('click', () => {
+      v1Btn.classList.add('active');
+      v2Btn.classList.remove('active');
+      renderPalettes(palettesV1);
+      Object.assign(colorState, palettesV1[0]);
+      applyColors();
     });
+
+    v2Btn.addEventListener('click', () => {
+      v2Btn.classList.add('active');
+      v1Btn.classList.remove('active');
+      renderPalettes(palettesV2);
+      Object.assign(colorState, palettesV2[0]);
+      applyColors();
+      // Sugere Isenheim ao mudar para V2
+      t1Font.value = "'Isenheim', serif";
+      setVar('--t1-font', "'Isenheim', serif");
+    });
+
+    renderPalettes(palettesV1);
 
     // Tipografia
     const setVar = (k, v) => document.documentElement.style.setProperty(k, v);

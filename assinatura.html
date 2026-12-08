@@ -248,6 +248,7 @@
         <button class="btn" data-var="6">6. Cartão Bicolor (Split)</button>
         <button class="btn" data-var="7">7. Cartão Arquitetónico</button>
         <button class="btn" data-var="8">8. Cartão Assimétrico</button>
+        <button class="btn" data-var="9">9. Minimal Arquitetura (Foto)</button>
       </div>
     </div>
 
@@ -700,7 +701,7 @@
             </tr>
           </table>
         `;
-      } else {
+      } else if (currentVar === '8') {
         // 8. Cartão Assimétrico Editorial
         html = `
           <table cellpadding="0" cellspacing="0" border="0" style="width:100%; max-width:620px; background-color:${t.bg}; color:${t.fg}; font-family:'Josefin Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif; border-collapse:collapse; border-top:2px solid ${t.fg}; border-bottom:1px solid ${t.line};">
@@ -722,6 +723,39 @@
                     </td>
                     <td valign="bottom" style="width:58%;">
                       ${contactsHtml}
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+          </table>
+        `;
+      } else {
+        // 9. Minimal Arquitetura (Estilo foto Tamires Taveira)
+        html = `
+          <table cellpadding="0" cellspacing="0" border="0" style="width:100%; max-width:620px; background-color:${t.bg}; color:${t.fg}; font-family:'Josefin Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif; border-collapse:collapse;">
+            <tr>
+              <td style="padding:34px 38px;">
+                <table cellpadding="0" cellspacing="0" border="0" style="width:100%; border-collapse:collapse;">
+                  <tr>
+                    <td valign="top" style="padding-bottom:24px;">
+                      <div style="font-family:'Sifonn Pro', 'Helvetica Neue', Arial, sans-serif; font-size:21px; font-weight:400; line-height:1.1; letter-spacing:3.2px; color:${t.fg}; text-transform:uppercase;">
+                        ${titleMain}<sup style="font-size:10px; letter-spacing:0; vertical-align:super; color:${t.muted};">&reg;</sup>
+                      </div>
+                    </td>
+                    <td valign="top" align="right" style="padding-bottom:24px;">
+                      <div style="font-family:'Josefin Sans', 'Helvetica Neue', Arial, sans-serif; font-size:10.5px; font-weight:400; letter-spacing:2.8px; color:${t.muted}; text-transform:uppercase;">
+                        ${titleSub}
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td valign="bottom" style="padding-right:20px;">
+                      ${contactsHtml}
+                      ${socialIn ? socialInside() : ''}
+                    </td>
+                    <td valign="bottom" align="right">
+                      <img src="${logoSrc}" alt="MONRION" width="${is2 ? 86 : 124}" style="display:block; margin-left:auto; border:0; max-width:${is2 ? 86 : 124}px; height:auto;" />
                     </td>
                   </tr>
                 </table>

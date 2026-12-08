@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MONRION — Assinatura Gmail</title>
+  <link rel="stylesheet" href="./fonts/fonts.css" />
+  <link rel="stylesheet" href="./handpickedfonts/fonts.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #f5f4f0;
+      color: #080809;
+      font-family: 'Public Sans', system-ui, -apple-system, sans-serif;
+      height: 100vh;
+      display: flex;
+      overflow: hidden;
+    }
+
+    .sidebar {
+      width: 280px;
+      background: #eceae4;
+      border-right: 1px solid rgba(8, 8, 9, 0.14);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+      flex-shrink: 0;
+    }
+
+    .sec-title {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: rgba(8, 8, 9, 0.55);
+      margin-bottom: 5px;
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+    }
+
+    .btn {
+      background: #f5f4f0;
+      color: rgba(8, 8, 9, 0.72);
+      border: 1px solid rgba(8, 8, 9, 0.16);
+      padding: 6px 9px;
+      font-size: 11.5px;
+      text-align: left;
+      cursor: pointer;
+      border-radius: 3px;
+      text-decoration: none;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+
+    .btn:hover {
+      border-color: #080809;
+      color: #080809;
+    }
+
+    .btn.active {
+      background: #080809;
+      color: #f5f4f0;
+      border-color: #080809;
+    }
+
+    .btn.center { text-align: center; }
+
+    .btn.copy {
+      margin-top: auto;
+      background: #080809;
+      color: #f5f4f0;
+      border-color: #080809;
+      font-weight: 600;
+      text-align: center;
+      padding: 10px;
+      font-size: 12px;
+    }
+
+    .field-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      background: #f5f4f0;
+      color: #080809;
+      border: 1px solid rgba(8, 8, 9, 0.18);
+      padding: 6px 8px;
+      font-size: 11.5px;
+      font-family: inherit;
+      border-radius: 3px;
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      border-color: #080809;
+    }
+
+    .divider {
+      height: 1px;
+      background: rgba(8, 8, 9, 0.12);
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 36px;
+      overflow-y: auto;
+      background: #161618;
+    }
+
+    .stage {
+      width: 100%;
+      max-width: 650px;
+    }
+
+    @media (max-width: 820px) {
+      body { flex-direction: column-reverse; height: 100dvh; }
+      .sidebar { width: 100%; max-height: 48dvh; border-right: none; border-top: 1px solid rgba(8, 8, 9, 0.14); }
+      main { padding: 20px 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <aside class="sidebar">
+    <a href="./index.html" class="btn center">← Voltar à Tipografia</a>
+
+    <div class="divider"></div>
+
+    <div>
+      <div class="sec-title">Tipo de Assinatura</div>
+      <div class="row-2" style="margin-bottom:6px;">
+        <button class="btn center active" data-mode="geral">Geral</button>
+        <button class="btn center" data-mode="pessoa">Pessoa + Cargo</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="sec-title">Informações (Enter para aplicar)</div>
+      <form id="infoForm" class="field-grid">
+        <input type="text" id="inpTitle" value="GERAL" placeholder="Título ou Nome" />
+        <input type="text" id="inpSub" value="STUDIO &amp; CONSULTANCY" placeholder="Subtítulo ou Cargo" />
+        <input type="text" id="inpPhone" value="+351 220 000 000" placeholder="Telefone" />
+        <input type="text" id="inpEmail" value="monrion.tech@gmail.com" placeholder="Email" />
+        <input type="text" id="inpAddr" value="Porto, Portugal" placeholder="Morada / Cidade" />
+        <input type="text" id="inpWeb" value="www.monrion.pt" placeholder="Website" />
+        <input type="text" id="inpIg" value="https://www.instagram.com/monrion.pt/" placeholder="URL Instagram" />
+        <input type="text" id="inpFb" value="https://www.facebook.com/monrion.pt/" placeholder="URL Facebook" />
+      </form>
+    </div>
+
+    <div class="divider"></div>
+
+    <div>
+      <div class="sec-title">Layout das Informações</div>
+      <div class="stack">
+        <button class="btn active" data-info="grid2x2">1. Grelha 2×2 (T / E / A / W)</button>
+        <button class="btn" data-info="vertical">2. Lista Vertical (1 por linha)</button>
+        <button class="btn" data-info="clean">3. Limpo sem Prefixos</button>
+        <button class="btn" data-info="labeled">4. Etiquetas por Cima</button>
+        <button class="btn" data-info="inline">5. Em Linha Corrida</button>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div>
+      <div class="sec-title">Design da Assinatura</div>
+      <div class="stack">
+        <button class="btn active" data-var="1">1. Clássico</button>
+        <button class="btn" data-var="2">2. Invertido (Logo à Direita)</button>
+        <button class="btn" data-var="3">3. Barra Lateral + Destaque</button>
+        <button class="btn" data-var="4">4. Cabeçalho Unificado</button>
+        <button class="btn" data-var="5">5. Centrado Editorial</button>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div>
+      <div class="sec-title">Redes Sociais</div>
+      <div class="row-2">
+        <button class="btn center active" data-social="separate">Separado</button>
+        <button class="btn center" data-social="inside">No Cartão</button>
+      </div>
+    </div>
+
+    <div class="row-2">
+      <div>
+        <div class="sec-title">Logo</div>
+        <div class="row-2">
+          <button class="btn center active" data-logo="2linhas">2L</button>
+          <button class="btn center" data-logo="normal">1L</button>
+        </div>
+      </div>
+      <div>
+        <div class="sec-title">Cor</div>
+        <div class="row-2">
+          <button class="btn center active" data-theme="dark">Esc.</button>
+          <button class="btn center" data-theme="light">Cla.</button>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn copy" id="copyBtn">Copiar para Gmail</button>
+  </aside>
+
+  <main id="mainStage">
+    <div class="stage">
+      <div id="signatureWrap"></div>
+    </div>
+  </main>
+
+  <script>
+    let currentVar = '1';
+    let currentInfo = 'grid2x2';
+    let currentLogo = '2linhas';
+    let currentTheme = 'dark';
+    let currentMode = 'geral';
+    let currentSocial = 'separate';
+
+    const themes = {
+      dark: {
+        bg: '#080809',
+        fg: '#f5f4f0',
+        muted: 'rgba(245, 244, 240, 0.78)',
+        labelMuted: 'rgba(245, 244, 240, 0.50)',
+        line: 'rgba(245, 244, 240, 0.24)',
+        subtle: 'rgba(245, 244, 240, 0.04)',
+        logo2: './ficheiroaffinity/LogoBranco2LinhasTrim.png',
+        logo1: './ficheiroaffinity/LogoBrancoTrim.png',
+        stageBg: '#161618',
+        outFg: '#f5f4f0',
+        outMuted: 'rgba(245, 244, 240, 0.65)',
+        outLine: 'rgba(245, 244, 240, 0.28)'
+      },
+      light: {
+        bg: '#f5f4f0',
+        fg: '#080809',
+        muted: 'rgba(8, 8, 9, 0.78)',
+        labelMuted: 'rgba(8, 8, 9, 0.50)',
+        line: 'rgba(8, 8, 9, 0.22)',
+        subtle: 'rgba(8, 8, 9, 0.04)',
+        logo2: './ficheiroaffinity/LogoPreto2LinhasTrim.png',
+        logo1: './ficheiroaffinity/LogoPretoTrim.png',
+        stageBg: '#e8e6e0',
+        outFg: '#080809',
+        outMuted: 'rgba(8, 8, 9, 0.65)',
+        outLine: 'rgba(8, 8, 9, 0.25)'
+      }
+    };
+
+    const fields = ['inpTitle', 'inpSub', 'inpPhone', 'inpEmail', 'inpAddr', 'inpWeb', 'inpIg', 'inpFb'];
+
+    // Carregar valores guardados
+    try {
+      const saved = JSON.parse(localStorage.getItem('monrion_sig_info') || '{}');
+      fields.forEach(id => {
+        if (saved[id]) document.getElementById(id).value = saved[id];
+      });
+    } catch (_) {}
+
+    function saveInfo() {
+      const data = {};
+      fields.forEach(id => { data[id] = document.getElementById(id).value; });
+      localStorage.setItem('monrion_sig_info', JSON.stringify(data));
+    }
+
+    function esc(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function buildInfoBlock(t, alignCenter = false) {
+      const phone = document.getElementById('inpPhone').value.trim();
+      const telHref = 'tel:' + phone.replace(/\s+/g, '');
+      const email = document.getElementById('inpEmail').value.trim();
+      const addr = document.getElementById('inpAddr').value.trim();
+      const web = document.getElementById('inpWeb').value.trim();
+      const webHref = /^https?:\/\//i.test(web) ? web : 'https://' + web;
+
+      const baseFont = `font-family:'Josefin Sans', 'Helvetica Neue', Arial, sans-serif; font-size:13px; font-weight:300; line-height:1.75; color:${t.fg};`;
+
+      if (currentInfo === 'grid2x2') {
+        return `
+          <table cellpadding="0" cellspacing="0" border="0" style="width:100%; border-collapse:collapse; ${baseFont} ${alignCenter ? 'text-align:center;' : ''}">
+            <tr>
+              <td style="padding-bottom:3px;">
+                <span style="font-weight:500; color:${t.fg};">T.</span> <a href="${esc(telHref)}" style="color:${t.muted}; text-decoration:none;">${esc(phone)}</a>
+                <span style="color:${t.line}; padding:0 8px;">|</span>
+                <span style="font-weight:500; color:${t.fg};">E.</span> <a href="mailto:${esc(email)}" style="color:${t.muted}; text-decoration:none;">${esc(email)}</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span style="font-weight:500; color:${t.fg};">A.</span> <span style="color:${t.muted};">${esc(addr)}</span>
+                <span style="color:${t.line}; padding:0 8px;">|</span>
+                <span style="font-weight:500; color:${t.fg};">W.</span> <a href="${esc(webHref)}" target="_blank" style="color:${t.muted}; text-decoration:none;">${esc(web)}</a>
+              </td>
+            </tr>
+          </table>
+        `;
+      }
+
+      if (currentInfo === 'vertical') {
+        return `
+          <table cellpadding="0" cellspacing="0" border="0" style="width:100%; border-collapse:collapse; ${baseFont} line-height:1.85; ${alignCenter ? 'text-align:center;' : ''}">
+            <tr><td><span style="font-weight:500; color:${t.fg};">T.</span> <a href="${esc(telHref)}" style="color:${t.muted}; text-decoration:none;">${esc(phone)}</a></td></tr>
+            <tr><td><span style="font-weight:500; color:${t.fg};">E.</span> <a href="mailto:${esc(email)}" style="color:${t.muted}; text-decoration:none;">${esc(email)}</a></td></tr>
+            <tr><td><span style="font-weight:500; color:${t.fg};">A.</span> <span style="color:${t.muted};">${esc(addr)}</span></td></tr>
+            <tr><td><span style="font-weight:500; color:${t.fg};">W.</span> <a href="${esc(webHref)}" target="_blank" style="color:${t.muted}; text-decoration:none;">${esc(web)}</a></td></tr>
+          </table>
+        `;
+      }
+
+      if (currentInfo === 'clean') {
+        return `
+          <table cellpadding="0" cellspacing="0" border="0" style="width:100%; border-collapse:collapse; ${baseFont} line-height:1.85; ${alignCenter ? 'text-align:center;' : ''}">
+            <tr><td><a href="mailto:${esc(email)}" style="color:${t.fg}; font-weight:400; text-decoration:none;">${esc(email)}</a></td></tr>
+            <tr><td><a href="${esc(telHref)}" style="color:${t.muted}; text-decoration:none;">${esc(phone)}</a></td></tr>
+            <tr><td style="color:${t.muted};">${esc(addr)} &nbsp;·&nbsp; <a href="${esc(webHref)}" target="_blank" style="color:${t.fg}; text-decoration:none;">${esc(web)}</a></td></tr>
+          </table>
+        `;
+      }
+
+      if (currentInfo === 'labeled') {
+        const lblStyle = `font-size:9.5px; letter-spacing:1.6px; text-transform:uppercase; color:${t.labelMuted}; display:block; margin-bottom:2px;`;
+        return `
+          <table cellpadding="0" cellspacing="0" border="0" style="width:100%; border-collapse:collapse; ${baseFont} line-height:1.5; ${alignCenter ? 'text-align:center;' : ''}">
+            <tr>
+              <td valign="top" style="padding-bottom:10px; padding-right:18px; width:50%;">
+                <span style="${lblStyle}">Telefone</span>
+                <a href="${esc(telHref)}" style="color:${t.muted}; text-decoration:none;">${esc(phone)}</a>
+              </td>
+              <td valign="top" style="padding-bottom:10px; width:50%;">
+                <span style="${lblStyle}">Email</span>
+                <a href="mailto:${esc(email)}" style="color:${t.fg}; text-decoration:none;">${esc(email)}</a>
+              </td>
+            </tr>
+            <tr>
+              <td valign="top" style="padding-right:18px;">
+                <span style="${lblStyle}">Localização</span>
+                <span style="color:${t.muted};">${esc(addr)}</span>
+              </td>
+              <td valign="top">
+                <span style="${lblStyle}">Website</span>
+                <a href="${esc(webHref)}" target="_blank" style="color:${t.fg}; text-decoration:none;">${esc(web)}</a>
+              </td>
+            </tr>
+          </table>
+        `;
+      }
+
+      // 5. inline
+      return `
+        <div style="${baseFont} line-height:1.8; color:${t.muted}; ${alignCenter ? 'text-align:center;' : ''}">
+          <a href="mailto:${esc(email)}" style="color:${t.fg}; text-decoration:none;">${esc(email)}</a>
+          <span style="color:${t.line}; padding:0 7px;">·</span>
+          <a href="${esc(telHref)}" style="color:${t.muted}; text-decoration:none;">${esc(phone)}</a>
+          <span style="color:${t.line}; padding:0 7px;">·</span>
+          <span>${esc(addr)}</span>
+          <span style="color:${t.line}; padding:0 7px;">·</span>
+          <a href="${esc(webHref)}" target="_blank" style="color:${t.fg}; text-decoration:none;">${esc(web)}</a>
+        </div>
+      `;
+    }
+
+    function render() {
+      const t = themes[currentTheme];
+      document.getElementById('mainStage').style.background = t.stageBg;
+
+      const is2 = currentLogo === '2linhas';
+      const logoSrc = is2 ? t.logo2 : t.logo1;
+      const logoWidth = is2 ? 132 : 168;
+      const leftWidth = is2 ? 162 : 196;
+
+      const titleMain = esc(document.getElementById('inpTitle').value || 'GERAL');
+      const titleSub = esc(document.getElementById('inpSub').value || 'STUDIO & CONSULTANCY');
+      const igHref = esc(document.getElementById('inpIg').value.trim() || '#');
+      const fbHref = esc(document.getElementById('inpFb').value.trim() || '#');
+
+      const igSvg = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:middle;"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>`;
+      const fbSvg = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:middle;"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>`;
+
+      const socialInside = (alignCenter = false) => `
+        <table cellpadding="0" cellspacing="0" border="0" style="margin-top:16px; border-collapse:collapse; ${alignCenter ? 'margin-left:auto; margin-right:auto;' : ''}">
+          <tr>
+            <td style="padding-right:10px;">
+              <a href="${igHref}" target="_blank" style="display:inline-block; padding:6px 12px; border:1px solid ${t.line}; border-radius:4px; color:${t.fg}; font-family:'Josefin Sans', 'Helvetica Neue', Arial, sans-serif; font-size:11px; letter-spacing:1.2px; text-transform:uppercase; text-decoration:none;">
+                ${igSvg} <span style="padding-left:5px; vertical-align:middle;">Instagram</span>
+              </a>
+            </td>
+            <td>
+              <a href="${fbHref}" target="_blank" style="display:inline-block; padding:6px 12px; border:1px solid ${t.line}; border-radius:4px; color:${t.fg}; font-family:'Josefin Sans', 'Helvetica Neue', Arial, sans-serif; font-size:11px; letter-spacing:1.2px; text-transform:uppercase; text-decoration:none;">
+                ${fbSvg} <span style="padding-left:5px; vertical-align:middle;">Facebook</span>
+              </a>
+            </td>
+          </tr>
+        </table>
+      `;
+
+      const socialSeparateBlock = `
+        <table cellpadding="0" cellspacing="0" border="0" style="width:100%; max-width:610px; margin-top:12px; border-collapse:collapse; font-family:'Josefin Sans', 'Helvetica Neue', Arial, sans-serif;">
+          <tr>
+            <td style="padding:10px 4px;">
+              <table cellpadding="0" cellspacing="0" border="0" style="width:100%; border-collapse:collapse;">
+                <tr>
+                  <td valign="middle" style="font-size:11px; letter-spacing:2.2px; text-transform:uppercase; color:${t.outMuted};">
+                    MONRION · REDES SOCIAIS
+                  </td>
+                  <td valign="middle" align="right">
+                    <a href="${igHref}" target="_blank" style="display:inline-block; padding:7px 14px; border:1px solid ${t.outLine}; border-radius:4px; color:${t.outFg}; font-size:11.5px; letter-spacing:1.2px; text-transform:uppercase; text-decoration:none; margin-right:8px;">
+                      ${igSvg} <span style="padding-left:6px; vertical-align:middle;">Instagram</span>
+                    </a>
+                    <a href="${fbHref}" target="_blank" style="display:inline-block; padding:7px 14px; border:1px solid ${t.outLine}; border-radius:4px; color:${t.outFg}; font-size:11.5px; letter-spacing:1.2px; text-transform:uppercase; text-decoration:none;">
+                      ${fbSvg} <span style="padding-left:6px; vertical-align:middle;">Facebook</span>
+                    </a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </table>
+      `;
+
+      const socialIn = currentSocial === 'inside';
+      const contactsHtml = buildInfoBlock(t, currentVar === '5');
+
+      const titleBlockHtml = `
+        <div style="font-family:'Sifonn Pro', 'Helvetica Neue', Arial, sans-serif; font-size:20px; font-weight:400; line-height:1.15; letter-spacing:2px; color:${t.fg}; text-transform:uppercase;">${titleMain}</div>
+        <div style="font-family:'Josefin Sans', 'Helvetica Neue', Arial, sans-serif; font-size:11px; font-weight:400; letter-spacing:2.4px; color:${t.muted}; text-transform:uppercase; margin-top:6px;">${titleSub}</div>
+      `;
+
+      let html = '';
+
+      if (currentVar === '1') {
+        html = `
+          <table cellpadding="0" cellspacing="0" border="0" style="width:100%; max-width:610px; background-color:${t.bg}; color:${t.fg}; font-family:'Josefin Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif; border-collapse:collapse;">
+            <tr>
+              <td style="padding:32px 34px;">
+                <table cellpadding="0" cellspacing="0" border="0" style="width:100%; border-collapse:collapse;">
+                  <tr>
+                    <td valign="middle" style="width:${leftWidth}px; padding-right:26px; border-right:1px solid ${t.line}; text-align:left;">
+                      <img src="${logoSrc}" alt="MONRION Digital Studio" width="${logoWidth}" style="display:block; border:0; max-width:${logoWidth}px; height:auto;" />
+                      <div style="font-family:'Josefin Sans', 'Helvetica Neue', Arial, sans-serif; font-size:10.5px; font-weight:400; letter-spacing:3.2px; color:${t.muted}; text-transform:uppercase; margin-top:12px;">DIGITAL STUDIO</div>
+                    </td>
+                    <td valign="middle" style="padding-left:28px; text-align:left;">
+                      ${titleBlockHtml}
+                      <div style="width:38px; height:1px; background-color:${t.line}; margin:14px 0;"></div>
+                      ${contactsHtml}
+                      ${socialIn ? socialInside() : ''}
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+          </table>
+        `;
+      } else if (currentVar === '2') {
+        html = `
+          <table cellpadding="0" cellspacing="0" border="0" style="width:100%; max-width:610px; background-color:${t.bg}; color:${t.fg}; font-family:'Josefin Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif; border-collapse:collapse;">
+            <tr>
+              <td style="padding:32px 34px;">
+                <table cellpadding="0" cellspacing="0" border="0" style="width:100%; border-collapse:collapse;">
+                  <tr>
+                    <td valign="middle" style="padding-right:28px; border-right:1px solid ${t.line}; text-align:left;">
+                      ${titleBlockHtml}
+                      <div style="width:38px; height:1px; background-color:${t.line}; margin:14px 0;"></div>
+                      ${contactsHtml}
+                      ${socialIn ? socialInside() : ''}
+                    </td>
+                    <td valign="middle" align="right" style="width:${leftWidth}px; padding-left:26px; text-align:right;">
+                      <img src="${logoSrc}" alt="MONRION Digital Studio" width="${logoWidth}" style="display:block; margin-left:auto; border:0; max-width:${logoWidth}px; height:auto;" />
+                      <div style="font-family:'Josefin Sans', 'Helvetica Neue', Arial, sans-serif; font-size:10.5px; font-weight:400; letter-spacing:3.2px; color:${t.muted}; text-transform:uppercase; margin-top:12px;">DIGITAL STUDIO</div>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+          </table>
+        `;
+      } else if (currentVar === '3') {
+        html = `
+          <table cellpadding="0" cellspacing="0" border="0" style="width:100%; max-width:610px; background-color:${t.bg}; color:${t.fg}; font-family:'Josefin Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif; border-collapse:collapse; border-left:3px solid ${t.fg};">
+            <tr>
+              <td valign="middle" style="width:${leftWidth + 10}px; padding:32px 26px; background-color:${t.subtle}; text-align:left;">
+                <img src="${logoSrc}" alt="MONRION Digital Studio" width="${logoWidth}" style="display:block; border:0; max-width:${logoWidth}px; height:auto;" />
+                <div style="font-family:'Josefin Sans', 'Helvetica Neue', Arial, sans-serif; font-size:10.5px; font-weight:400; letter-spacing:3.2px; color:${t.muted}; text-transform:uppercase; margin-top:12px;">DIGITAL STUDIO</div>
+              </td>
+              <td valign="middle" style="padding:32px 30px; text-align:left;">
+                ${titleBlockHtml}
+                <div style="width:38px; height:1px; background-color:${t.line}; margin:14px 0;"></div>
+                ${contactsHtml}
+                ${socialIn ? socialInside() : ''}
+              </td>
+            </tr>
+          </table>
+        `;
+      } else if (currentVar === '4') {
+        html = `
+          <table cellpadding="0" cellspacing="0" border="0" style="width:100%; max-width:610px; background-color:${t.bg}; color:${t.fg}; font-family:'Josefin Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif; border-collapse:collapse;">
+            <tr>
+              <td style="padding:32px 34px;">
+                <table cellpadding="0" cellspacing="0" border="0" style="width:100%; border-collapse:collapse;">
+                  <tr>
+                    <td valign="bottom" style="padding-bottom:18px; border-bottom:1px solid ${t.line};">
+                      <img src="${logoSrc}" alt="MONRION" width="${logoWidth}" style="display:block; border:0; max-width:${logoWidth}px; height:auto;" />
+                    </td>
+                    <td valign="bottom" align="right" style="padding-bottom:18px; border-bottom:1px solid ${t.line};">
+                      <div style="font-family:'Sifonn Pro', 'Helvetica Neue', Arial, sans-serif; font-size:19px; letter-spacing:2px; color:${t.fg}; text-transform:uppercase;">${titleMain}</div>
+                      <div style="font-family:'Josefin Sans', 'Helvetica Neue', Arial, sans-serif; font-size:10.5px; font-weight:400; letter-spacing:2.2px; color:${t.muted}; text-transform:uppercase; margin-top:5px;">${titleSub}</div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td colspan="2" style="padding-top:18px;">
+                      ${contactsHtml}
+                      ${socialIn ? socialInside() : ''}
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+          </table>
+        `;
+      } else {
+        html = `
+          <table cellpadding="0" cellspacing="0" border="0" style="width:100%; max-width:560px; background-color:${t.bg}; color:${t.fg}; font-family:'Josefin Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif; border-collapse:collapse;">
+            <tr>
+              <td align="center" style="padding:36px 34px; text-align:center;">
+                <img src="${logoSrc}" alt="MONRION" width="${logoWidth}" style="display:block; margin:0 auto; border:0; max-width:${logoWidth}px; height:auto;" />
+                <div style="font-family:'Josefin Sans', 'Helvetica Neue', Arial, sans-serif; font-size:10.5px; font-weight:400; letter-spacing:3.2px; color:${t.muted}; text-transform:uppercase; margin-top:12px;">DIGITAL STUDIO</div>
+                <div style="width:44px; height:1px; background-color:${t.line}; margin:18px auto;"></div>
+                ${titleBlockHtml}
+                <div style="margin-top:16px;">${contactsHtml}</div>
+                ${socialIn ? socialInside(true) : ''}
+              </td>
+            </tr>
+          </table>
+        `;
+      }
+
+      if (!socialIn) {
+        html += socialSeparateBlock;
+      }
+
+      document.getElementById('signatureWrap').innerHTML = html;
+    }
+
+    document.querySelectorAll('[data-mode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-mode]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentMode = btn.dataset.mode;
+        if (currentMode === 'geral') {
+          document.getElementById('inpTitle').value = 'GERAL';
+          document.getElementById('inpSub').value = 'STUDIO & CONSULTANCY';
+        } else {
+          document.getElementById('inpTitle').value = 'Guilherme Marques';
+          document.getElementById('inpSub').value = 'Founder & Creative Director';
+        }
+        saveInfo();
+        render();
+      });
+    });
+
+    document.getElementById('infoForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      saveInfo();
+      render();
+    });
+
+    fields.forEach(id => {
+      const el = document.getElementById(id);
+      el.addEventListener('input', () => { saveInfo(); render(); });
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          saveInfo();
+          render();
+          el.blur();
+        }
+      });
+    });
+
+    document.querySelectorAll('[data-info]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-info]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentInfo = btn.dataset.info;
+        render();
+      });
+    });
+
+    document.querySelectorAll('[data-social]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-social]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentSocial = btn.dataset.social;
+        render();
+      });
+    });
+
+    document.querySelectorAll('[data-var]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-var]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentVar = btn.dataset.var;
+        render();
+      });
+    });
+
+    document.querySelectorAll('[data-logo]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-logo]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentLogo = btn.dataset.logo;
+        render();
+      });
+    });
+
+    document.querySelectorAll('[data-theme]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-theme]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentTheme = btn.dataset.theme;
+        render();
+      });
+    });
+
+    document.getElementById('copyBtn').addEventListener('click', () => {
+      const wrap = document.getElementById('signatureWrap');
+      const range = document.createRange();
+      range.selectNodeContents(wrap);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      document.execCommand('copy');
+      sel.removeAllRanges();
+      const btn = document.getElementById('copyBtn');
+      btn.textContent = 'Copiado!';
+      setTimeout(() => { btn.textContent = 'Copiar para Gmail'; }, 2000);
+    });
+
+    render();
+  </script>
+</body>
+</html>

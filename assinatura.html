@@ -245,6 +245,9 @@
         <button class="btn" data-var="3">3. Barra Lateral + Destaque</button>
         <button class="btn" data-var="4">4. Cabeçalho Unificado</button>
         <button class="btn" data-var="5">5. Centrado Editorial</button>
+        <button class="btn" data-var="6">6. Cartão Bicolor (Split)</button>
+        <button class="btn" data-var="7">7. Cartão Arquitetónico</button>
+        <button class="btn" data-var="8">8. Cartão Assimétrico</button>
       </div>
     </div>
 
@@ -391,10 +394,23 @@
 
       if (currentInfo === 'clean') {
         return `
-          <table cellpadding="0" cellspacing="0" border="0" style="width:100%; border-collapse:collapse; ${baseFont} line-height:1.85; ${alignCenter ? 'text-align:center;' : ''}">
-            <tr><td><a href="mailto:${esc(email)}" style="color:${t.fg}; font-weight:400; text-decoration:none;">${esc(email)}</a></td></tr>
-            <tr><td><a href="${esc(telHref)}" style="color:${t.muted}; text-decoration:none;">${esc(phone)}</a></td></tr>
-            <tr><td style="color:${t.muted};">${esc(addr)} &nbsp;·&nbsp; <a href="${esc(webHref)}" target="_blank" style="color:${t.fg}; text-decoration:none;">${esc(web)}</a></td></tr>
+          <table cellpadding="0" cellspacing="0" border="0" style="width:100%; border-collapse:collapse; ${baseFont} ${alignCenter ? 'text-align:center;' : ''}">
+            <tr>
+              <td style="padding-bottom:3px; padding-right:16px; width:50%;">
+                <a href="mailto:${esc(email)}" style="color:${t.fg}; font-weight:400; text-decoration:none;">${esc(email)}</a>
+              </td>
+              <td style="padding-bottom:3px; width:50%;">
+                <a href="${esc(telHref)}" style="color:${t.muted}; text-decoration:none;">${esc(phone)}</a>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding-right:16px; color:${t.muted};">
+                ${esc(addr)}
+              </td>
+              <td>
+                <a href="${esc(webHref)}" target="_blank" style="color:${t.fg}; text-decoration:none;">${esc(web)}</a>
+              </td>
+            </tr>
           </table>
         `;
       }
@@ -581,6 +597,7 @@
                   <tr>
                     <td valign="bottom" style="padding-bottom:18px; border-bottom:1px solid ${t.line};">
                       <img src="${logoSrc}" alt="MONRION" width="${logoWidth}" style="display:block; border:0; max-width:${logoWidth}px; height:auto;" />
+                      <div style="font-family:'Josefin Sans', 'Helvetica Neue', Arial, sans-serif; font-size:10px; font-weight:400; letter-spacing:3.2px; color:${t.muted}; text-transform:uppercase; margin-top:10px;">DIGITAL STUDIO</div>
                     </td>
                     <td valign="bottom" align="right" style="padding-bottom:18px; border-bottom:1px solid ${t.line};">
                       <div style="font-family:'Sifonn Pro', 'Helvetica Neue', Arial, sans-serif; font-size:19px; letter-spacing:2px; color:${t.fg}; text-transform:uppercase;">${titleMain}</div>
@@ -598,7 +615,7 @@
             </tr>
           </table>
         `;
-      } else {
+      } else if (currentVar === '5') {
         html = `
           <table cellpadding="0" cellspacing="0" border="0" style="width:100%; max-width:560px; background-color:${t.bg}; color:${t.fg}; font-family:'Josefin Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif; border-collapse:collapse;">
             <tr>
@@ -609,6 +626,105 @@
                 ${titleBlockHtml}
                 <div style="margin-top:16px;">${contactsHtml}</div>
                 ${socialIn ? socialInside(true) : ''}
+              </td>
+            </tr>
+          </table>
+        `;
+      } else if (currentVar === '6') {
+        // 6. Cartão Bicolor (metade #080809, metade #f5f4f0)
+        const inv = currentTheme === 'dark' ? themes.light : themes.dark;
+        const invContacts = buildInfoBlock(inv, false);
+        const invSocial = `
+          <table cellpadding="0" cellspacing="0" border="0" style="margin-top:16px; border-collapse:collapse;">
+            <tr>
+              <td style="padding-right:10px;">
+                <a href="${igHref}" target="_blank" style="display:inline-block; padding:6px 12px; border:1px solid ${inv.line}; border-radius:4px; color:${inv.fg}; font-family:'Josefin Sans', 'Helvetica Neue', Arial, sans-serif; font-size:11px; letter-spacing:1.2px; text-transform:uppercase; text-decoration:none;">
+                  ${igSvg} <span style="padding-left:5px; vertical-align:middle;">Instagram</span>
+                </a>
+              </td>
+              <td>
+                <a href="${fbHref}" target="_blank" style="display:inline-block; padding:6px 12px; border:1px solid ${inv.line}; border-radius:4px; color:${inv.fg}; font-family:'Josefin Sans', 'Helvetica Neue', Arial, sans-serif; font-size:11px; letter-spacing:1.2px; text-transform:uppercase; text-decoration:none;">
+                  ${fbSvg} <span style="padding-left:5px; vertical-align:middle;">Facebook</span>
+                </a>
+              </td>
+            </tr>
+          </table>
+        `;
+        html = `
+          <table cellpadding="0" cellspacing="0" border="0" style="width:100%; max-width:620px; border-collapse:collapse; border:1px solid ${t.line};">
+            <tr>
+              <td valign="middle" style="width:${leftWidth + 24}px; background-color:${t.bg}; color:${t.fg}; padding:34px 28px; text-align:left;">
+                <img src="${logoSrc}" alt="MONRION" width="${logoWidth}" style="display:block; border:0; max-width:${logoWidth}px; height:auto;" />
+                <div style="font-family:'Josefin Sans', 'Helvetica Neue', Arial, sans-serif; font-size:10px; font-weight:400; letter-spacing:3.2px; color:${t.muted}; text-transform:uppercase; margin-top:12px;">DIGITAL STUDIO</div>
+              </td>
+              <td valign="middle" style="background-color:${inv.bg}; color:${inv.fg}; padding:34px 32px; text-align:left;">
+                <div style="font-family:'Sifonn Pro', 'Helvetica Neue', Arial, sans-serif; font-size:20px; font-weight:400; line-height:1.15; letter-spacing:2px; color:${inv.fg}; text-transform:uppercase;">${titleMain}</div>
+                <div style="font-family:'Josefin Sans', 'Helvetica Neue', Arial, sans-serif; font-size:11px; font-weight:400; letter-spacing:2.4px; color:${inv.muted}; text-transform:uppercase; margin-top:6px;">${titleSub}</div>
+                <div style="width:36px; height:1px; background-color:${inv.line}; margin:14px 0;"></div>
+                ${invContacts}
+                ${socialIn ? invSocial : ''}
+              </td>
+            </tr>
+          </table>
+        `;
+      } else if (currentVar === '7') {
+        // 7. Cartão Arquitetónico (Moldura + Barra Meta + 2 Colunas)
+        html = `
+          <table cellpadding="0" cellspacing="0" border="0" style="width:100%; max-width:620px; background-color:${t.bg}; color:${t.fg}; font-family:'Josefin Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif; border-collapse:collapse; border:1px solid ${t.line};">
+            <tr>
+              <td style="padding:14px 30px; border-bottom:1px solid ${t.line};">
+                <table cellpadding="0" cellspacing="0" border="0" style="width:100%; border-collapse:collapse;">
+                  <tr>
+                    <td style="font-size:10px; letter-spacing:3px; text-transform:uppercase; color:${t.muted};">MONRION</td>
+                    <td align="center" style="font-size:10px; letter-spacing:3px; text-transform:uppercase; color:${t.muted};">DIGITAL STUDIO</td>
+                    <td align="right" style="font-size:10px; letter-spacing:2.4px; text-transform:uppercase; color:${t.muted};">PORTO · PT</td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:28px 30px;">
+                <table cellpadding="0" cellspacing="0" border="0" style="width:100%; border-collapse:collapse;">
+                  <tr>
+                    <td valign="top" style="width:42%; padding-right:24px;">
+                      <img src="${logoSrc}" alt="MONRION" width="${logoWidth}" style="display:block; border:0; max-width:${logoWidth}px; height:auto; margin-bottom:18px;" />
+                      ${titleBlockHtml}
+                    </td>
+                    <td valign="bottom" style="width:58%; padding-left:24px; border-left:1px solid ${t.line};">
+                      ${contactsHtml}
+                      ${socialIn ? socialInside() : ''}
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+          </table>
+        `;
+      } else {
+        // 8. Cartão Assimétrico Editorial
+        html = `
+          <table cellpadding="0" cellspacing="0" border="0" style="width:100%; max-width:620px; background-color:${t.bg}; color:${t.fg}; font-family:'Josefin Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif; border-collapse:collapse; border-top:2px solid ${t.fg}; border-bottom:1px solid ${t.line};">
+            <tr>
+              <td style="padding:32px 34px;">
+                <table cellpadding="0" cellspacing="0" border="0" style="width:100%; border-collapse:collapse;">
+                  <tr>
+                    <td valign="top" style="padding-bottom:26px;">
+                      <img src="${logoSrc}" alt="MONRION" width="${logoWidth + 14}" style="display:block; border:0; max-width:${logoWidth + 14}px; height:auto;" />
+                    </td>
+                    <td valign="top" align="right" style="font-size:10px; letter-spacing:3px; text-transform:uppercase; color:${t.muted};">
+                      DIGITAL STUDIO
+                    </td>
+                  </tr>
+                  <tr>
+                    <td valign="bottom" style="width:42%; padding-right:20px;">
+                      ${titleBlockHtml}
+                      ${socialIn ? socialInside() : ''}
+                    </td>
+                    <td valign="bottom" style="width:58%;">
+                      ${contactsHtml}
+                    </td>
+                  </tr>
+                </table>
               </td>
             </tr>
           </table>

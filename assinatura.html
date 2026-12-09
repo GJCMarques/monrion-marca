@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,7 +8,12 @@
   <link rel="stylesheet" href="./fonts/fonts.css" />
   <link rel="stylesheet" href="./handpickedfonts/fonts.css" />
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
       background: #f5f4f0;
       color: #080809;
@@ -74,7 +80,9 @@
       border-color: #080809;
     }
 
-    .btn.center { text-align: center; }
+    .btn.center {
+      text-align: center;
+    }
 
     .btn.copy {
       margin-top: auto;
@@ -139,6 +147,7 @@
         height: 100dvh;
         overflow: hidden;
       }
+
       .mobile-bar {
         display: flex;
         align-items: center;
@@ -149,10 +158,12 @@
         border-bottom: 1px solid rgba(8, 8, 9, 0.14);
         flex-shrink: 0;
       }
+
       .mobile-bar .btn {
         padding: 7px 10px;
         min-height: 34px;
       }
+
       .sidebar {
         order: 3;
         width: 100%;
@@ -161,12 +172,15 @@
         border-top: 1px solid rgba(8, 8, 9, 0.14);
         padding: 12px 14px 20px;
       }
+
       .sidebar.collapsed {
         display: none;
       }
+
       .sidebar .desktop-only {
         display: none;
       }
+
       main {
         order: 2;
         flex: 1;
@@ -174,17 +188,21 @@
         align-items: flex-start;
         overflow: auto;
       }
+
       .stage {
         max-width: 100%;
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
       }
-      .btn, input[type="text"] {
+
+      .btn,
+      input[type="text"] {
         min-height: 34px;
       }
     }
   </style>
 </head>
+
 <body>
 
   <div class="mobile-bar">
@@ -335,7 +353,7 @@
       fields.forEach(id => {
         if (saved[id]) document.getElementById(id).value = saved[id];
       });
-    } catch (_) {}
+    } catch (_) { }
 
     function saveInfo() {
       const data = {};
@@ -502,12 +520,17 @@
                     MONRION · REDES SOCIAIS
                   </td>
                   <td valign="middle" align="right">
-                    <a href="${igHref}" target="_blank" style="display:inline-block; padding:7px 14px; border:1px solid ${t.outLine}; border-radius:4px; color:${t.outFg}; font-size:11.5px; letter-spacing:1.2px; text-transform:uppercase; text-decoration:none; margin-right:8px;">
-                      ${igSvg} <span style="padding-left:6px; vertical-align:middle;">Instagram</span>
-                    </a>
-                    <a href="${fbHref}" target="_blank" style="display:inline-block; padding:7px 14px; border:1px solid ${t.outLine}; border-radius:4px; color:${t.outFg}; font-size:11.5px; letter-spacing:1.2px; text-transform:uppercase; text-decoration:none;">
-                      ${fbSvg} <span style="padding-left:6px; vertical-align:middle;">Facebook</span>
-                    </a>
+                    <table cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;">
+                      <tr>
+                        <td align="center" valign="middle" style="border:1px solid ${t.outLine}; border-radius:4px; padding:0;">
+                          <a href="${igHref}" target="_blank" style="display:block; padding:8px 16px; color:${t.outFg}; font-size:11.5px; line-height:14px; letter-spacing:1.2px; text-transform:uppercase; text-decoration:none; text-align:center;">Instagram</a>
+                        </td>
+                        <td width="8" style="width:8px; font-size:0; line-height:0;">&nbsp;</td>
+                        <td align="center" valign="middle" style="border:1px solid ${t.outLine}; border-radius:4px; padding:0;">
+                          <a href="${fbHref}" target="_blank" style="display:block; padding:8px 16px; color:${t.outFg}; font-size:11.5px; line-height:14px; letter-spacing:1.2px; text-transform:uppercase; text-decoration:none; text-align:center;">Facebook</a>
+                        </td>
+                      </tr>
+                    </table>
                   </td>
                 </tr>
               </table>
@@ -884,4 +907,5 @@
     render();
   </script>
 </body>
+
 </html>
